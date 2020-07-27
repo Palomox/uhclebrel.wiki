@@ -1,0 +1,21 @@
+# How to create an UHCLebrel expansion
+For creating an expansion for this plugin, you will need Java knowdelge and Spigot/Bukkit knowdelge.
+This plugin implements 3 events: EstadoChangeEvent, fired each time the game status changes, EpisodioChangeEvent, fired each time a part of the game ends and the next one starts, and SecondEvent, which is not related to UHC as it fires each 20 ticks (1 second).
+Also you will be able to access all the current game data (players, teams status, etc)
+With those events, you should be able to create an expansion.
+## Example Expansion
+Let's supose you want to create an expansion that sends a title to all the participants when the status changes to finished:
+```java
+public class sendTitle implements Listener{
+	@EventHandler
+	public void onGameFinished(EstadoChangeEvent e) {
+		if(e.getNuevoestado() == EstadosJuego.FINALIZADO) {
+			for(Mamerto tmp : UHCLebrel.instance.getJuego().getParticipantes()) {
+				tmp.getPlayer().sendTitle("Game has ended", null, 10, 50, 10);
+			}
+		}
+	}
+}
+```
+This class is an event handler as usual, that you have to register as usual too.
+The Mamerto class is a class which contains info about each participant, like in this case the Player object associated. The main UHC plugin instance can be accessed as done before. The Juego instance is the game that is currently running, and there you can get some other info, this time I got an arraylist of all the Mamerto participating.
