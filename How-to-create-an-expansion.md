@@ -19,3 +19,4 @@ public class sendTitle implements Listener{
 ```
 This class is an event handler as usual, that you have to register as usual too.
 The Mamerto class is a class which contains info about each participant, like in this case the Player object associated. The main UHC plugin instance can be accessed as done before. The Juego instance is the game that is currently running, and there you can get some other info, this time I got an arraylist of all the Mamerto participating.
+Finally, you should export the plugin as a normal spigot plugin and drop it to your plugins folder as just another plugin.
