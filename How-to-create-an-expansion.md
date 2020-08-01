@@ -15,7 +15,7 @@ where mcversion is your minecraft version, starting with 1.16.1. And this to you
 ```xml
 <repository>
   <id>palomox-repo</id>
-  <url>https://palomox.ga/maven-public</url>
+  <url>https://repo.palomox.ga/maven-public</url>
 </repository>
 ```
 ## Example Expansion
